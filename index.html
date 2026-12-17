@@ -1,27 +1,128 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ドパ学習</title>
-  <style>
-    :root { color-scheme: light; background: #f4f8f3; color: #182822; }
-    body { margin: 0; font-family: system-ui, "Yu Gothic UI", "Hiragino Sans", sans-serif; line-height: 1.8; }
-    main { box-sizing: border-box; max-width: 48rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 3rem); overflow-wrap: anywhere; }
-    h1 { margin: 0 0 1.2rem; font-size: clamp(1.65rem, 5vw, 2.25rem); line-height: 1.35; }
-    h2 { margin: 2rem 0 .6rem; font-size: 1.2rem; line-height: 1.5; }
-    p { margin: .7rem 0; }
-    a { color: #155445; text-underline-offset: .18em; }
-    a:focus-visible { outline: 2px solid #155445; outline-offset: .2em; }
-    nav { margin-bottom: 1.5rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e5346">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://persial4gi-pixel.github.io/">
+<meta property="og:url" content="https://persial4gi-pixel.github.io/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="ドパ学習">
+<title>ドパ学習 中学版｜ショートの代わりに、まず一問。</title>
+<meta name="description" content="YouTube Shortsを開いたら、中学の四択問題へ。ドパ学習のAndroid検証版の仕組みと、ブラウザーで試せる4問を紹介します。">
+<meta property="og:title" content="ドパ学習｜ショートの代わりに、まず一問。">
+<meta property="og:type" content="website">
+<meta property="og:description" content="英語・社会・理科・国語。中学の四択問題をこのページで試せます。">
+<meta property="og:image" content="https://persial4gi-pixel.github.io/assets/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@dopa_study_">
+<meta name="twitter:image" content="https://persial4gi-pixel.github.io/assets/card.png">
+<meta name="twitter:image:alt" content="ドパ学習の本と芽のマークと「ショートの代わりに、まず一問。」の文字">
+<meta property="og:image:alt" content="ドパ学習の本と芽のマークと「ショートの代わりに、まず一問。」の文字">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="assets/mark.svg">
+<style>
+*{box-sizing:border-box}
+:root{--green:#0e5346;--ink:#103f37;--mint:#a6f3ae;--yellow:#ffda72;--paper:#faf9ef;--line:#ccdbd4}
+body{margin:0;font:500 16px/1.8 "Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-underline-offset:.28em}a:hover{text-decoration-thickness:2px}
+button{cursor:pointer;color:inherit;font:inherit}button:focus-visible,a:focus-visible,video:focus-visible{outline:4px solid #f79744;outline-offset:3px}
+.wrap{width:min(1100px,89%);margin:auto}
+header{background:var(--green);color:white;background-image:radial-gradient(#ffffff14 1px,transparent 1.2px);background-size:24px 24px}
+nav,.brand,.row,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav{height:94px;border-bottom:1px solid #ffffff36}nav a{font-size:14px;font-weight:bold}
+.brand{font-size:22px;font-weight:900;gap:9px;letter-spacing:.06em}
+.brand img{width:46px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6%;padding:76px 0 96px}
+.tag{font-size:14px;color:var(--yellow);font-weight:bold;letter-spacing:.1em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4.1vw,55px);line-height:1.4;letter-spacing:-.06em;margin:16px 0 28px;font-weight:900}
+h1 strong{color:var(--mint);font-size:1.48em;position:relative;letter-spacing:-.08em;white-space:nowrap}
+h1 strong:after{content:'';position:absolute;left:2%;right:19%;bottom:-5%;border-top:5px solid #65cba2;border-radius:100%;transform:rotate(-2deg)}
+.lead{font-size:clamp(16px,1.5vw,19px);line-height:1.95}
+.sub{color:#d2ede0;margin-top:18px;font-size:14px}
+.quiz{background:#fffef9;color:var(--ink);padding:clamp(20px,2.6vw,34px);border-radius:26px;box-shadow:0 9px 0 #073e35;position:relative}
+.quiz:after{content:'✦';font-size:68px;line-height:1;color:var(--yellow);position:absolute;top:-.54em;right:-.11em;transform:rotate(12deg);pointer-events:none}
+.row{font-weight:bold;font-size:14px}
+#topic{background:#ddf5df;padding:4px 13px;border-radius:8px}
+#question{font-size:clamp(19px,1.9vw,23px);line-height:1.55;margin:20px 0;white-space:pre-line;overflow-wrap:anywhere}
+#answers{display:grid;gap:9px}
+#answers button{display:flex;gap:14px;align-items:center;background:white;border:1.5px solid var(--line);border-radius:13px;min-height:51px;padding:8px 14px;font-weight:700;text-align:left}
+#answers span{background:#eef4f1;font-size:.83em;padding:0 8px;border-radius:6px}
+@media(hover:hover){#answers button:not(:disabled):hover{background:#fff6d9;border-color:#b18731}}
+#answers button.right{background:#d8f9da;border-color:#228365}
+#answers button:disabled{opacity:1;cursor:auto}
+#answers button.wrong{background:#ffe9df;border-color:#c77756}
+#result{font-size:14px;margin-top:16px}
+#next{border:none;border-radius:14px;width:100%;font-weight:bold;background:var(--green);color:white;padding:11px;margin-top:16px}
+main{padding:72px 0}h2{font-size:clamp(28px,3.3vw,42px);line-height:1.45;letter-spacing:-.04em;margin:12px 0 22px}
+.label{font-size:14px;letter-spacing:.1em;color:#31735d;font-weight:bold}
+.show{display:grid;grid-template-columns:minmax(230px,320px) 1fr;align-items:center;gap:9%;max-width:930px;margin:auto}
+video{border-radius:24px;width:100%;display:block;background:var(--green)}
+ol{list-style:none;counter-reset:stage;padding:0;margin:28px 0}li{padding:16px 0 16px 49px;position:relative;border-top:1px solid var(--line)}
+li:before{counter-increment:stage;content:counter(stage,decimal-leading-zero);position:absolute;left:0;top:15px;font:bold 22px/1.55 Arial;color:#35876a}
+h3{font-size:19px}li p,.note{font-size:15px;color:#405f57}
+.info{margin-top:70px;padding:40px clamp(22px,5vw,64px);background:#e1f2de;border-radius:26px}
+.info h2{font-size:clamp(24px,3vw,36px)}
+.info p+p{margin-top:14px}
+.updates{display:inline-flex;align-items:center;gap:12px;margin-top:23px;padding:12px 20px;border-radius:14px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:15px;flex-wrap:wrap;line-height:1.45}
+.updates:hover{background:#073b32;text-decoration:underline}
+.updates span{color:var(--mint);font:600 15px/1.4 Arial,sans-serif}
+video{aspect-ratio:9/16}
+footer{background:var(--ink);color:white;font-size:14px}footer .wrap{padding:35px 0;flex-wrap:wrap;overflow-wrap:anywhere}
+@media(max-width:840px){.hero{grid-template-columns:1fr;gap:42px;padding:39px 0 54px}nav{height:74px}.wrap{width:min(89%,585px)}h1{font-size:clamp(28px,8.8vw,54px)}.lead br{display:none}.brand{font-size:18px}.brand img{width:36px}.show{display:flex;flex-direction:column-reverse;gap:32px}video{max-width:300px}main{padding:46px 0}.info{margin-top:46px}footer .wrap{flex-direction:column;align-items:flex-start}.quiz:after{font-size:50px}.row{font-size:13px}}
+.hero>div{container-type:inline-size}
+@supports(font-size:1cqi){.hero h1{font-size:min(55px,10cqi)}}
+.show{scroll-margin-top:16px}
+#question{scroll-margin-top:84px}
+.quiz,.hero>div,.show>div,.show figure{min-width:0}
+@media(min-width:360px) and (max-width:840px){.lead br{display:block}.lead{font-size:clamp(15px,4vw,18px)}}
+figure{margin:0}
+figcaption{margin:12px auto 0;max-width:320px;font-size:14px;line-height:1.6;color:#405f57}
+.show video{margin:auto}
+#result{overflow-wrap:anywhere}
+@media(max-width:840px){.show{flex-direction:column}.show figure{width:100%}.hero{padding-top:28px;gap:34px}.info h2{line-break:strict}h1{margin:10px 0 22px}}
+@media(max-width:420px){.hero{gap:30px}.sub{margin-top:10px}.quiz{padding:18px}.row{gap:8px}#question{margin:14px 0}#answers button{min-height:46px}.updates{gap:4px;justify-content:center}nav{height:64px}}
+</style>
 </head>
 <body>
-<main>
-<h1>ドパ学習</h1>
-<p>ドパ学習 中学版は、中学の英語・社会・理科・国語を一問ずつ学べるAndroidアプリです。</p>
-<p><a href="privacy/">ドパ学習 中学版のプライバシーポリシー</a></p>
-<p>お問い合わせは <a href="mailto:dopadopa.gakusyuu@gmail.com">dopadopa.gakusyuu@gmail.com</a> までお送りください。</p>
+<header><div class="wrap">
+<nav><div class="brand"><img src="assets/mark.svg" alt="">ドパ学習</div><a href="#demo">14秒の動画を見る ↓</a></nav>
+<div class="hero">
+<div><p class="tag">中学版　／　公開準備中</p>
+<h1>ショートの代わりに、<br><strong>まず一問。</strong></h1>
+<p class="lead">授業の動画を探すはずが、ついショート。<br>その寄り道を、英語や社会の四択に。</p>
+<p class="sub">Android検証版で「Shortsのみ」を選ぶと、YouTubeの通常動画はそのまま見られます。</p></div>
+<section class="quiz" aria-label="中学版の問題を体験">
+<div class="row"><span id="topic"></span><span id="counter"></span></div>
+<h2 id="question" tabindex="-1"></h2>
+<div id="answers"></div>
+<p id="result" role="status"></p>
+<button id="next" hidden>次の問題へ →</button>
+<noscript>問題を試すには、ブラウザーのJavaScriptを有効にしてください。</noscript>
+</section></div></div></header>
+<main class="wrap">
+<section id="demo" class="show">
+<figure>
+<video controls playsinline muted preload="metadata" aria-label="YouTubeショートを開くと中3社会の四択へ。行政権が属するのは内閣です。" aria-describedby="clipnote" src="assets/dopa-study.mp4"></video>
+<figcaption id="clipnote">14秒・音声なし。冒頭はイメージ図です。問題はAndroid実機で撮影した画面です。</figcaption>
+</figure>
+<div><p class="label">Android 検証版</p>
+<h2>いつもの操作で、<br>問題が出てくる。</h2>
+<ol><li><h3>自分で設定する</h3><p>問題集を選び、利用目的を確認してユーザー補助を有効に。YouTubeは「Shortsのみ」を選び、監視をオンにします。</p></li>
+<li><h3>ショートを開く</h3><p>再生画面を検知すると、ドパ学習の四択問題に切り替わります。通常動画やホームの一覧は対象外です。</p></li>
+<li><h3>答えて、解説を読む</h3><p>次の問題に進むか、学習を終了してYouTubeの通常画面に戻ります。戻れたことを確認できない場合は、端末のホーム画面に移ります。</p></li></ol>
+<p class="note">監視はいつでもオフにできます。端末やYouTubeのバージョンによって検知や復帰の挙動が変わる場合があります。</p>
+</div></section>
+<section class="info"><p class="label">ドパ学習 中学版</p>
+<h2>英語・社会・理科・国語の320問</h2>
+<p>中1から中3まで、学年と教科で選べる12冊、64単元を用意しました。このページでは各教科から1問ずつ試せます。回答は保存・送信しません。</p>
+<p>Android版とiPhone版は一般公開前です。iPhone版は選んだアプリ全体が制限の対象になる予定で、Shortsだけを選ぶ機能はありません。</p>
+<a class="updates" href="https://x.com/dopa_study_" rel="noopener noreferrer">Xでドパ学習を見る <span>@dopa_study_ ↗</span></a></section>
 </main>
-</body>
-</html>
+<footer><div class="wrap"><b>ドパ学習</b><a href="privacy/index.html">プライバシーポリシー</a><a href="mailto:dopadopa.gakusyuu@gmail.com">dopadopa.gakusyuu@gmail.com</a></div></footer>
+<script src="assets/quiz.js"></script>
+</body></html>
